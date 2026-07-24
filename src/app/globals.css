@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --portfolio-paper: #fff7ed;
+  --portfolio-ink: #151515;
+  --portfolio-white: #ffffff;
+  --portfolio-coral: #ff6b6b;
+  --portfolio-cyan: #67e8f9;
+  --portfolio-mint: #4ecdc4;
+  --portfolio-sun: #ffe66d;
+  --portfolio-violet: #a78bfa;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--portfolio-paper);
+  --color-ink: var(--portfolio-ink);
+  --color-white: var(--portfolio-white);
+  --color-coral: var(--portfolio-coral);
+  --color-cyan: var(--portfolio-cyan);
+  --color-mint: var(--portfolio-mint);
+  --color-sun: var(--portfolio-sun);
+  --color-violet: var(--portfolio-violet);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-roboto-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--portfolio-paper);
+  color: var(--portfolio-ink);
+  font-family: var(--font-space-grotesk), Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+.border-3 {
+  border-width: 3px;
+}
+
+.brutal-shadow {
+  box-shadow: 8px 8px 0 var(--portfolio-ink);
+}
+
+.brutal-shadow-sm {
+  box-shadow: 5px 5px 0 var(--portfolio-ink);
+}
+
+::selection {
+  background: var(--portfolio-coral);
+  color: var(--portfolio-ink);
+}
+
+@media (max-width: 640px) {
+  .brutal-shadow {
+    box-shadow: 4px 4px 0 var(--portfolio-ink);
+  }
+
+  .brutal-shadow-sm {
+    box-shadow: 3px 3px 0 var(--portfolio-ink);
+  }
 }
