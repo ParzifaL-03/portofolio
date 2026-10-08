@@ -10,9 +10,21 @@ const skills = [
   "REACT NATIVE / EXPO",
   "REDIS / S3",
   "DOCKER / AWS",
+  "ELECTRON / VITE",
 ];
 
-const projects = [
+type Project = {
+  index: string;
+  title: string;
+  type: string;
+  href?: string;
+  description: string;
+  tags: string[];
+  tone: string;
+  featured?: boolean;
+};
+
+const projects: Project[] = [
   {
     index: "01",
     title: "TEAMTRICS - AI-POWERED TEAM PLATFORM",
@@ -43,6 +55,15 @@ const projects = [
       "Backend development for a shoe-laundry POS covering customers, invoices, payments, reports, and operational workflows.",
     tags: ["NESTJS", "POSTGRESQL", "TYPESCRIPT"],
     tone: "bg-sun",
+  },
+  {
+    index: "04",
+    title: "BERKAT - COOPERATIVE OPERATIONS",
+    type: "INTERNAL DESKTOP APP",
+    description:
+      "Desktop application for KSP Berkat covering member management, savings, loans, and cashier operations. Work includes cash denomination and reconciliation workflows, alongside tools for legacy data migration and financial audits.",
+    tags: ["REACT", "TYPESCRIPT", "ELECTRON", "VITE"],
+    tone: "bg-mint",
   },
 ];
 
@@ -106,7 +127,7 @@ function BrutalButton({
         variant === "primary" ? "bg-coral" : "bg-white"
       }`}
       target={isNewPage ? "_blank" : "_self"}
-      rel={isNewPage ? "noopener noreferrer" : "_self"}
+      rel={isNewPage ? "noopener noreferrer" : undefined}
     >
       {children}
     </a>
@@ -119,16 +140,25 @@ function SectionEyebrow({ children }: { children: string }) {
   );
 }
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+function ProjectCard({ project }: { project: Project }) {
   return (
     <article
-      className={`brutal-shadow rounded-md border-4 border-ink p-4 text-ink md:p-6 ${project.tone}`}
+      className={`brutal-shadow min-w-0 rounded-md border-4 border-ink p-4 text-ink md:p-6 ${project.tone}`}
     >
       <div className="mb-5 flex items-center justify-between gap-4 font-mono text-md font-bold leading-5 tracking-[0.04em]">
         <span>{project.index}</span>
-        <a href={project.href} target="_blank" rel="noreferrer" className="hover:underline">
-          {project.type} -&gt;
-        </a>
+        {project.href ? (
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-right hover:underline"
+          >
+            {project.type} -&gt;
+          </a>
+        ) : (
+          <span className="text-right">{project.type}</span>
+        )}
       </div>
 
       {project.featured ? (
@@ -143,14 +173,20 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         </div>
       ) : null}
 
-      <a
-        href={project.href}
-        target="_blank"
-        rel="noreferrer"
-        className="block font-sans text-[22px] font-bold leading-8 text-ink hover:underline md:text-[26px]"
-      >
-        {project.title}
-      </a>
+      <h3 className="font-sans text-[22px] font-bold leading-8 text-ink md:text-[26px]">
+        {project.href ? (
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline"
+          >
+            {project.title}
+          </a>
+        ) : (
+          project.title
+        )}
+      </h3>
       <p className="mt-3 text-base leading-7 md:text-lg">{project.description}</p>
       <div className="mt-5 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
@@ -164,14 +200,14 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 export default function Home() {
   return (
     <main className="min-h-screen bg-paper text-ink">
-      <header className="flex h-19 items-center justify-between bg-paper px-5 md:h-24 md:px-12">
+      <header className="relative flex h-19 items-center justify-between bg-paper px-5 md:h-24 md:px-12">
         <a
           href="#top"
           className="brutal-shadow-md rounded-md border-3 border-ink bg-coral px-3 py-2 font-sans text-lg font-bold leading-8 md:px-3.5 md:py-3.5 md:text-[26px]"
         >
           PARZIFAL.DEV
         </a>
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex">
           {["WORK", "ABOUT", "CONTACT"].map((item) => (
             <a
               key={item}
@@ -182,21 +218,34 @@ export default function Home() {
             </a>
           ))}
         </nav>
-        <a
-          href="#contact"
-          className="rounded-md border-2 border-ink bg-white px-3 py-2 font-mono text-xs font-bold leading-4 md:hidden"
-        >
-          MENU
-        </a>
+        <details className="group md:hidden">
+          <summary className="cursor-pointer list-none rounded-md border-2 border-ink bg-white px-3 py-2 font-mono text-xs font-bold leading-4">
+            MENU
+          </summary>
+          <nav
+            aria-label="Mobile navigation"
+            className="brutal-shadow absolute top-full right-5 z-10 grid min-w-40 gap-2 rounded-md border-3 border-ink bg-white p-3"
+          >
+            {["WORK", "ABOUT", "CONTACT"].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="rounded px-3 py-2 font-mono text-sm font-bold hover:bg-sun"
+              >
+                {item}
+              </a>
+            ))}
+          </nav>
+        </details>
       </header>
 
       <section
         id="top"
-        className="grid min-h-141.5 items-center gap-10 px-5 py-11 md:min-h-180 md:grid-cols-[minmax(0,760px)_470px] md:px-16 md:py-17.5 xl:gap-15"
+        className="grid min-h-141.5 items-center gap-10 px-5 py-11 md:px-12 md:py-17.5 lg:min-h-180 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:gap-15 xl:px-16"
       >
         <div className="max-w-190">
           <Chip className="bg-sun">AVAILABLE FOR REMOTE OPPORTUNITIES</Chip>
-          <h1 className="mt-6 text-[44px] font-bold leading-11 tracking-normal md:text-[80px] md:leading-20.5">
+          <h1 className="mt-6 text-[clamp(2rem,6vw,5rem)] font-bold leading-[1.05] tracking-normal">
             FULL STACK
             <br />
             DEVELOPER.
@@ -216,7 +265,7 @@ export default function Home() {
           </p>
         </div>
 
-        <aside className="brutal-shadow h-auto rounded-md border-4 border-ink bg-cyan p-4.5 md:h-130 md:p-7.5">
+        <aside className="brutal-shadow min-w-0 rounded-md border-4 border-ink bg-cyan p-4.5 md:p-7.5">
           <div className="flex h-12 items-center justify-between bg-ink px-4 font-mono text-xs font-bold tracking-[0.04em] text-white md:text-md">
             <span>~/faris/portfolio</span>
             <span className="text-mint">ONLINE</span>
@@ -238,11 +287,11 @@ export default function Home() {
       </section>
 
       <section id="about" className="bg-mint px-5 py-11 md:px-16 md:py-16">
-        <SectionEyebrow>03 / ABOUT &amp; SKILLS</SectionEyebrow>
+        <SectionEyebrow>01 / ABOUT &amp; SKILLS</SectionEyebrow>
         <h2 className="mt-8 max-w-300 text-[35px] font-bold leading-8.75 md:text-5xl md:leading-13.5">
           PRODUCT-MINDED ENGINEERING.
         </h2>
-        <div className="mt-8 grid gap-8 lg:grid-cols-[610px_minmax(0,670px)]">
+        <div className="mt-8 grid gap-8 lg:grid-cols-2">
           <div className="brutal-shadow rounded-md border-4 border-ink bg-white p-4.5 md:p-7.5">
             <h3 className="text-[24px] font-bold leading-8 md:text-[26px]">
               From interface details to system architecture
@@ -269,27 +318,24 @@ export default function Home() {
       </section>
 
       <section id="work" className="bg-white px-5 py-11 md:px-16 md:py-16">
-        <SectionEyebrow>04 / SELECTED WORK</SectionEyebrow>
+        <SectionEyebrow>02 / SELECTED WORK</SectionEyebrow>
         <div className="mt-8 flex items-start justify-between gap-6">
           <h2 className="max-w-245 text-[35px] font-bold leading-8.75 md:text-5xl md:leading-13.5">
             SYSTEMS THAT SOLVE REAL PROBLEMS.
           </h2>
           <span className="hidden pt-4 font-mono text-md font-bold tracking-[0.04em] lg:block">
-            03 PROJECTS
+            {String(projects.length).padStart(2, "0")} PROJECTS
           </span>
         </div>
         <div className="mt-8 grid gap-8 lg:grid-cols-2">
-          <ProjectCard project={projects[0]} />
-          <div className="grid gap-8">
-            {projects.slice(1).map((project) => (
-              <ProjectCard key={project.index} project={project} />
-            ))}
-          </div>
+          {projects.map((project) => (
+            <ProjectCard key={project.index} project={project} />
+          ))}
         </div>
       </section>
 
       <section className="bg-violet px-5 py-11 md:px-16 md:py-16">
-        <SectionEyebrow>05 / EXPERIENCE</SectionEyebrow>
+        <SectionEyebrow>03 / EXPERIENCE</SectionEyebrow>
         <h2 className="mt-8 max-w-310 text-[35px] font-bold leading-8.75 md:text-5xl md:leading-13.5">
           BUILT ACROSS PRODUCTS, TEAMS, AND TIME ZONES.
         </h2>
@@ -297,7 +343,7 @@ export default function Home() {
           {experiences.map((experience) => (
             <article
               key={experience.company}
-              className={`brutal-shadow rounded-md border-4 border-ink p-6 ${experience.tone}`}
+              className={`brutal-shadow min-w-0 rounded-md border-4 border-ink p-6 ${experience.tone}`}
             >
               <Chip className="bg-coral">{experience.period}</Chip>
               {experience.href ? (
@@ -329,11 +375,11 @@ export default function Home() {
 
       <section
         id="contact"
-        className="grid gap-10 bg-sun px-5 py-12 md:px-16 md:py-18 lg:grid-cols-[minmax(0,760px)_480px] lg:items-center"
+        className="grid gap-10 bg-sun px-5 py-12 md:px-16 md:py-18 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center"
       >
         <div>
-          <SectionEyebrow>06 / LET&apos;S WORK TOGETHER</SectionEyebrow>
-          <h2 className="mt-6 text-[44px] font-bold leading-11 md:text-[80px] md:leading-20.5">
+          <SectionEyebrow>04 / LET&apos;S WORK TOGETHER</SectionEyebrow>
+          <h2 className="mt-6 text-[clamp(2rem,5.5vw,5rem)] font-bold leading-[1.05]">
             HAVE A PRODUCT
             <br />
             TO BUILD?
@@ -343,7 +389,7 @@ export default function Home() {
             communication, and product impact matter.
           </p>
         </div>
-        <div className="brutal-shadow rounded-md border-4 border-ink bg-white p-7.5">
+        <div className="brutal-shadow min-w-0 rounded-md border-4 border-ink bg-white p-5 md:p-7.5">
           <h3 className="text-[26px] font-bold leading-8">START A CONVERSATION</h3>
           <p className="mt-5 font-mono text-md font-bold tracking-[0.04em]">EMAIL</p>
           <div className="mt-4">
@@ -365,11 +411,11 @@ export default function Home() {
             <a
               className="rounded border-2 border-ink bg-cyan px-3 py-2.5 font-mono text-md font-bold tracking-[0.04em]"
               href="https://discordapp.com/users/642334162765742090"
-              aria-label="GitHub"
+              aria-label="Discord"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Discord -&gt;
+              DISCORD -&gt;
             </a>
           </div>
           <p className="mt-5 font-mono text-md font-bold leading-5 tracking-[0.04em]">
