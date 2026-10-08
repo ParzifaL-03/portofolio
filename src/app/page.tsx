@@ -21,7 +21,7 @@ type Project = {
   description: string;
   tags: string[];
   tone: string;
-  featured?: boolean;
+  preview?: { src: string; alt: string; width: number; height: number };
 };
 
 const projects: Project[] = [
@@ -34,10 +34,30 @@ const projects: Project[] = [
       "AI-powered remote-work platform for time tracking, task management, employee requests, onboarding, and team insights across web and mobile.",
     tags: ["NEXT.JS", "NESTJS", "REACT NATIVE"],
     tone: "bg-coral",
-    featured: true,
+    preview: {
+      src: "/teamtrics-preview.png",
+      alt: "Teamtrics dashboard preview",
+      width: 592,
+      height: 364,
+    },
   },
   {
     index: "02",
+    title: "BERKAT - COOPERATIVE OPERATIONS",
+    type: "INTERNAL DESKTOP APP",
+    description:
+      "Desktop application for KSP Berkat covering member management, savings, loans, and cashier operations. Work includes cash denomination and reconciliation workflows, alongside tools for legacy data migration and financial audits.",
+    tags: ["REACT", "TYPESCRIPT", "ELECTRON", "VITE"],
+    tone: "bg-mint",
+    preview: {
+      src: "/berkat-preview.png",
+      alt: "KSP Berkat desktop dashboard with branch, member, savings, and loan summaries",
+      width: 1919,
+      height: 1199,
+    },
+  },
+  {
+    index: "03",
     title: "NE UPDATES - PROJECT COLLABORATION",
     type: "GOOGLE PLAY",
     href: "https://play.google.com/store/apps/details?id=com.neupdates&hl=id",
@@ -47,7 +67,7 @@ const projects: Project[] = [
     tone: "bg-cyan",
   },
   {
-    index: "03",
+    index: "04",
     title: "REVELLE - SHOE LAUNDRY POS",
     type: "WEBSITE / PLAY STORE",
     href: "https://www.revelle.id/",
@@ -55,15 +75,6 @@ const projects: Project[] = [
       "Backend development for a shoe-laundry POS covering customers, invoices, payments, reports, and operational workflows.",
     tags: ["NESTJS", "POSTGRESQL", "TYPESCRIPT"],
     tone: "bg-sun",
-  },
-  {
-    index: "04",
-    title: "BERKAT - COOPERATIVE OPERATIONS",
-    type: "INTERNAL DESKTOP APP",
-    description:
-      "Desktop application for KSP Berkat covering member management, savings, loans, and cashier operations. Work includes cash denomination and reconciliation workflows, alongside tools for legacy data migration and financial audits.",
-    tags: ["REACT", "TYPESCRIPT", "ELECTRON", "VITE"],
-    tone: "bg-mint",
   },
 ];
 
@@ -161,14 +172,15 @@ function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      {project.featured ? (
-        <div className="mb-5 hidden h-62.5 overflow-hidden rounded border-3 border-ink bg-white lg:block">
+      {project.preview ? (
+        <div className="mb-5 overflow-hidden rounded border-3 border-ink bg-white">
           <Image
-            src="/teamtrics-preview.png"
-            alt="Teamtrics dashboard preview"
-            width={592}
-            height={364}
-            className="h-full w-full object-cover object-top"
+            src={project.preview.src}
+            alt={project.preview.alt}
+            width={project.preview.width}
+            height={project.preview.height}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="h-auto w-full"
           />
         </div>
       ) : null}
